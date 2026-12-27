@@ -1,0 +1,95 @@
+/* 当前软件页面补齐：真实品牌、本机连接状态、设备标签与不可用能力。 */
+.titlebar img.tb-logo {
+  display: block;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  background: none;
+  border-radius: 0;
+}
+.local-tag { --c: var(--primary); }
+.dev-meta { flex-wrap: wrap; gap: 5px; }
+.dev-meta .tag { padding: 0 5px; }
+.dev-meta .os-badge { margin-right: 2px; }
+.local-device-card {
+  padding: 16px 18px;
+  border-radius: 20px;
+}
+.local-device-card h3 {
+  margin: 0 0 7px;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+.local-device-card p {
+  margin: 5px 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--on-surface-2);
+  overflow-wrap: anywhere;
+}
+.desktop .local-device-card { padding: 20px; border-radius: 18px; }
+.desktop .local-device-card h3 { font-size: 17px; margin-bottom: 10px; }
+.local-network {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 15px;
+  margin-bottom: 9px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--on-surface-2);
+}
+.local-network svg { flex: none; }
+.local-sources { margin-top: 10px; }
+.local-source-status {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 7px 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--on-surface-2);
+}
+.local-source-status + .local-source-status { border-top: 1px solid var(--divider); }
+.status-ready { color: var(--good); }
+.status-wait { color: var(--on-surface-2); }
+.local-device-card p.local-error { color: var(--poor); }
+.device-readiness {
+  margin: 0 0 12px;
+  color: var(--on-surface-2);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.device-revoke-row { margin-top: 12px; padding: 14px 24px; }
+.device-revoke-row .row-title { color: var(--poor); }
+.device-revoke-row .row-sub { font-size: 12px; color: var(--on-surface-2); }
+.dk-row-main {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+.dk-row-main .dk-row-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dk-row-tags { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+.dk-row-state { flex: none; }
+.dk-row > .icon-btn, .dk-row > .chev { flex: none; }
+.set-unavailable { color: var(--on-surface-2); font-size: 13.5px; white-space: nowrap; }
+.set-main small { line-height: 1.6; }
+.pop-item:disabled, .pop-item.dis { opacity: .45; cursor: default; }
+.pop-item:disabled:hover { background: transparent; }
+.rc-live.waiting i { background: rgba(255,255,255,.4); box-shadow: none; }
+.server-probe { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
+.server-probe small { font-size: 10px; color: var(--on-surface-2); }
+.server-probe-state { font-size: 12px; color: var(--on-surface-2); }
+.desktop .server-probe { flex-direction: row; align-items: center; gap: 6px; }
+.desktop .route-card .rc-empty { line-height: 1.6; }

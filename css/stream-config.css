@@ -1,0 +1,61 @@
+/* 串流配置使用真实软件的“偏好 / 当前流 / 实际回执”层次；不借用截图。 */
+.stream-hint { margin: 8px 2px; color: var(--on-surface-2); font-size: 11.5px; line-height: 1.6; white-space: normal; }
+.stream-choice-row { display: flex; padding: 3px; gap: 2px; border-radius: 13px; background: var(--surface-3, var(--surface)); }
+.stream-option { flex: 1; min-width: 0; padding: 9px 2px; min-height: 38px; border-radius: 10px; font-size: 11.5px; line-height: 1.35; }
+.stream-option.selected { color: var(--primary); background: var(--primary-weak, color-mix(in srgb, var(--primary) 16%, transparent)); font-weight: 600; }
+.stream-option:disabled { color: var(--on-surface-3, var(--off)); cursor: not-allowed; opacity: .58; }
+.stream-option small { display: block; margin-top: 3px; font-size: 10px; font-weight: 400; white-space: nowrap; }
+.stream-default { display: block; width: 100%; margin: 9px 0 0; padding: 11px 8px; border-radius: 12px; background: var(--surface-3, var(--surface)); color: var(--primary); font-size: 12px; line-height: 1.45; }
+.stream-range { padding: 10px 12px; border-radius: 13px; background: var(--surface-3, var(--surface)); }
+.stream-range label { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 12px; }
+.stream-range output { font-variant-numeric: tabular-nums; color: var(--primary); }
+.stream-range input { display: block; width: 100%; accent-color: var(--primary); margin: 12px 0 5px; }
+.stream-range-ticks { display: flex; justify-content: space-between; font-size: 10px; color: var(--on-surface-2); }
+.stream-range > small { display: block; margin-top: 6px; line-height: 1.6; color: var(--on-surface-2); font-size: 10.5px; }
+.stream-message, .stream-error { margin: 9px 2px; font-size: 11.5px; line-height: 1.65; white-space: normal; }
+.stream-message { color: var(--primary); }
+.stream-error { color: var(--poor, #e45858); }
+.stream-fixed-info { display: grid; grid-template-columns: auto 1fr; gap: 6px 10px; padding: 10px; border: 1px solid var(--divider); border-radius: 11px; font-size: 11px; line-height: 1.5; }
+.stream-fixed-info > span { color: var(--on-surface-2); }
+.stream-fixed-info b { text-align: right; font-weight: 400; }
+.stream-section-title { margin: 5px 2px 10px; font-size: 12px; font-weight: 600; }
+.stream-state-pair { display: grid; gap: 7px; margin: 8px 0 10px; }
+.stream-state-pair > div { display: grid; gap: 4px; padding: 9px 10px; background: var(--surface-3, var(--surface)); border-radius: 10px; }
+.stream-state-pair span { font-size: 10px; color: var(--on-surface-2); }
+.stream-state-pair b { font-size: 11px; font-weight: 550; font-variant-numeric: tabular-nums; }
+.stream-state-pair small { font-size: 10px; line-height: 1.45; color: var(--on-surface-2); }
+.stream-session-controls { display: grid; gap: 8px; padding: 4px; }
+.stream-session-controls > .stream-hint, .stream-session-controls > .stream-message { margin-top: 0; margin-bottom: 0; }
+.stream-demo-controls { padding: 9px; border: 1px dashed var(--divider); border-radius: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
+.stream-demo-controls b { width: 100%; font-size: 10px; font-weight: 400; color: var(--on-surface-2); }
+.stream-demo-controls button { padding: 7px 9px; border-radius: 7px; background: var(--surface-3, var(--surface)); color: var(--primary); font-size: 11px; }
+.psess .stream-session-controls { --on-surface: #fff; --on-surface-2: #ffffff8c; --on-surface-3: #ffffff55; --surface: #ffffff10; --surface-3: #ffffff10; --divider: #ffffff18; color: #fff; padding: 0; }
+.popover .stream-session-controls { min-width: 0; }
+.stream-demo-badge { font-size: 10px; letter-spacing: .4px; color: #d5e4ff; background: #132448c7; border: 1px solid #7ba7ff55; border-radius: 6px; padding: 4px 7px; }
+.stream-opacity { padding: 12px; }
+.stream-opacity label { display: flex; justify-content: space-between; font-size: 12px; gap: 8px; }
+.stream-opacity input { width: 100%; display: block; margin-top: 12px; accent-color: var(--primary); }
+.stream-opacity output { font-variant-numeric: tabular-nums; }
+
+.stream-open {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  padding: 9px 14px;
+  border-radius: 10px;
+  background: var(--surface-2);
+  font-size: 14px;
+}
+.stream-open:hover, .stream-open:focus-visible { color: var(--primary); background: var(--primary-weak); }
+.phone .stream-open { font-size: 13px; padding: 8px; }
+.phone .stream-open svg { display: none; }
+.phone .dd-head:has(.stream-open) { gap: 5px; }
+.phone .dd-head:has(.stream-open) .dd-name { font-size: 18px; }
+.stream-preferences { display: grid; gap: 12px; padding: 18px 22px 6px; }
+.stream-preferences strong { font-size: 14px; font-weight: 500; }
+.stream-preferences .stream-option { font-size: 13px; }
+.stream-preferences .stream-range small { display: none; }
+.phone .stream-preferences { padding-inline: 12px; }
+.phone .stream-preferences .stream-option { font-size: 12px; }

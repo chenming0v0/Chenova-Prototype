@@ -1,0 +1,75 @@
+.current-assist .field { padding: 0 0 14px; }
+.current-assist .field label { margin-bottom: 8px; }
+.assist-error { padding: 12px 8px 0; }
+.assist-code-line { display: flex; align-items: center; gap: 6px; }
+.assist-code-line b { overflow-wrap: anywhere; }
+.assist-code-line .icon-btn { flex: none; }
+.copy-preview { white-space: pre-wrap; user-select: text; overflow-wrap: anywhere; }
+.icon-btn:disabled { cursor: default; opacity: .4; }
+.assist-switch, .assist-mode, .assist-caption, .code-rules {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 400;
+  font-size: 13px;
+}
+.assist-switch .switch { transform: scale(.82); transform-origin: right; }
+.assist-host {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  display: grid;
+  grid-template-columns: 1fr 1.45fr auto;
+  gap: 18px;
+  align-items: center;
+}
+.assist-host:disabled,
+.assist-title:has(+ .assist-switch[aria-checked="false"]) {
+  opacity: .52;
+  filter: grayscale(1);
+}
+.assist-host:disabled button {
+  opacity: 1;
+  pointer-events: none;
+}
+.assist-host small, .assist-mode, .assist-caption {
+  display: flex;
+  color: var(--on-surface-2);
+  font-size: 12.5px;
+  line-height: 20px;
+}
+.assist-mode { gap: 3px; }
+.assist-mode:hover, .assist-id button:hover { color: var(--primary); }
+.assist-id { padding-bottom: 20px; }
+.assist-host .num {
+  display: block;
+  font-weight: 700;
+  font-size: 25px;
+  letter-spacing: 1px;
+  line-height: 38px;
+}
+.assist-code-line b { min-width: 165px; }
+.assist-code-line .long { font-size: 18px; letter-spacing: 0; }
+.assist-caption { font-size: 12px; min-height: 20px; }
+.assist-custom { padding: 18px 24px 8px; }
+.code-rules { margin-top: 10px; font-size: 12px; }
+.code-rules span { padding: 3px 7px; border-radius: 5px; background: var(--surface-3); color: var(--on-surface-2); }
+.code-rules .ok { background: var(--primary-weak); color: var(--primary); }
+.assist-desktop-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 314px) 124px;
+  gap: 12px;
+  align-items: end;
+}
+.assist-desktop-fields .field { padding: 0; }
+.phone .assist-card { padding: 15px 18px; }
+.phone .assist-card h3 { margin-bottom: 10px; }
+.phone .assist-card .field + .btn { margin-top: 0; }
+.phone .assist-host .long { font-size: 15px; }
+.phone .assist-code-line .num { min-width: 0; }
+.phone .assist-host { grid-template-columns: 1fr; gap: 8px; }
+.phone .assist-id { padding-bottom: 0; }
+.phone .assist-code-line b { flex: 1; }
+.phone .assist-caption { justify-content: space-between; }
+.phone .assist-host .btn { width: 100%; }
