@@ -102,20 +102,6 @@ test('all entry resources exist and the copied logo path and file size match', (
   assert.doesNotMatch(env.nodes.get('review').innerHTML,/当前软件原型|已同步实际|同步范围|构建版本/);
 });
 
-test('评审面板可离线打开下载页、两版安装器和图标预览', () => {
-  const review = boot().nodes.get('review').innerHTML;
-  const pages = ['installer/download.html', 'installer/index.html', 'installer/wizard.html', 'icons/index.html'];
-  for (const page of pages) {
-    assert.ok(review.includes(`href="${page}"`), `评审面板缺少 ${page}`);
-    const file = path.join(ROOT, page);
-    const html = fs.readFileSync(file, 'utf8');
-    for (const [, ref] of html.matchAll(/\b(?:src|href)="([^"#]+)"/g)) {
-      assert.doesNotMatch(ref, /^(?:[a-z]+:|\/)/i);
-      assert.ok(fs.existsSync(path.join(path.dirname(file), ref)), `${page} 缺少 ${ref}`);
-    }
-  }
-});
-
 test('all page/preset/theme combinations render with registered actions and local assets', () => {
   const e=boot();
   for(const device of ['phone','desktop']) for(const theme of ['dark','light']) for(const preset of e.MF.PRESETS) {

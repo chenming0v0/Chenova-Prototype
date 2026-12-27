@@ -12,7 +12,7 @@ window.MF = window.MF || {};
     avatar: 'assets/avatar.png',
   };
 
-  // 三类来源共用同一个双层服务器图标（用户提供的 icons/icon.svg），只靠底色区分
+  // 三类来源共用双层服务器图标，用底色区分。
   MF.SOURCES = {
     official: { label: '官方服务器', short: '官方', cls: 'c-official', icon: 'srv' },
     server: { label: '自有服务器', short: '自有', cls: 'c-server', icon: 'srv' },

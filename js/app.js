@@ -259,15 +259,6 @@ window.MF = window.MF || {};
     const privBg = priv && priv.backgroundEnabled ? (priv.backgroundBusy ? 'busy' : priv.backgroundRunning ? 'running' : 'stopped') : '';
     $('#review').innerHTML = `
       <img class="rv-brand" src="${MF.IMG.logo}" alt="辰夕易达 Logo">
-      <nav class="rv-group" aria-label="其他原型">
-        <span>其他原型</span>
-        <div class="rv-scenes">
-          <a href="installer/download.html" target="_blank" rel="noopener">下载中心</a>
-          <a href="installer/index.html" target="_blank" rel="noopener">安装程序</a>
-          <a href="installer/wizard.html" target="_blank" rel="noopener">简版向导</a>
-          <a href="icons/index.html" target="_blank" rel="noopener">图标预览</a>
-        </div>
-      </nav>
       <div class="rv-group"><span>场景直达</span><div class="rv-scenes">${reviewScenes().map(([key,label]) => `<button class="${S.scene === key ? 'on' : ''}" data-act="rv-scene" data-key="${key}">${label}</button>`).join('')}</div></div>
       <div class="rv-group"><span>账号状态</span>${seg('rv-login', [['out', '未登录'], ['in', '已登录']], signedIn ? 'in' : 'out')}</div>
       <div class="rv-group${signedIn ? '' : ' rv-dim'}"><span>已登录哪些${S.preset === 'custom' ? '（已在应用里改过）' : ''}</span>${seg('rv-preset', presets.map((p) => [p.key, p.label]), S.preset)}</div>
