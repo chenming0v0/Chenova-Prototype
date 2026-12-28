@@ -1,11 +1,20 @@
-# Chenova-Prototype · 辰夕易达客户端原型
+# Chenova-Prototype
 
-双击 [index.html](index.html) 即可离线预览手机和 Windows 客户端。页面使用示例数据，无需安装依赖或启动服务器。
+辰夕易达手机与 Windows 客户端的离线 HTML 交互原型。
 
-在评审面板切换设备、主题与账号状态，通过「场景直达」查看远程协助、串流、设置等界面。窄屏下点右下角「评审」展开面板。
+直接打开 [index.html](index.html) 即可评审。页面没有网络依赖，评审面板可以切换设备形态、账号状态、远控和系统场景。
 
-- [js](js) 管理交互和示例数据，评审入口在 [app.js](js/app.js)。
-- [css](css) 管理样式，主题变量在 [tokens.css](css/tokens.css)。
-- [assets](assets) 存放客户端图标、头像和横竖屏背景。
+## 目录
 
-用 `node --test scripts/prototype.test.cjs` 运行离线回归测试。
+- assets/brand/ 放品牌标识
+- assets/devices/ 放设备图标和远控画面占位图
+- assets/avatars/ 放头像素材
+- js/shared/ 放状态基础、示例数据、图标和动效
+- js/pages/ 放手机与 Windows 页面
+- js/features/ 放协助、引导、按键映射、扫码和系统场景
+- js/modals/ 放弹层
+- js/session/ 放远控会话与手机远控界面
+- js/app/ 放外壳、评审、事件和应用基础设施
+- scripts/ 放离线回归测试
+
+原生 Windows 安装器由 [Chenova-Installer](https://github.com/chenming0v0/Chenova-Installer) 子仓维护。

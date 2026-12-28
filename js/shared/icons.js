@@ -90,7 +90,7 @@ window.MF = window.MF || {};
 
   MF.ic = function (name, size = 24, sw = 1.8) {
     // 直接加载剪影，兼容从本地文件打开的原型。
-    if (name === 'android') return `<img src="assets/android-white.png" width="${size}" height="${size}" alt="" draggable="false">`;
+    if (name === 'android') return `<img src="assets/devices/android-white.png" width="${size}" height="${size}" alt="" draggable="false">`;
     return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[name] || ''}</svg>`;
   };
 

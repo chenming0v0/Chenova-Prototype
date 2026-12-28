@@ -182,7 +182,6 @@ MF.modals = MF.modals || {};
       ['Moonlight', 'GPLv3'],
       ['Sunshine', 'GPLv3'],
       ['Shizuku API', 'MIT'],
-      ['Dhizuku API', 'MIT'],
       ['libsu', 'Apache-2.0'],
       ['miuix', 'Apache-2.0'],
       ['Tailscale', 'BSD-3-Clause'],
