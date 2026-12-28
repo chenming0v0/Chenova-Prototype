@@ -6,10 +6,10 @@ window.MF = window.MF || {};
   MF.APP_VERSION = '0.5-beta.4'; // 当前软件 Preferences.kt 的 UI 版本，保持原样
 
   MF.IMG = {
-    logo: 'assets/oreach-logo.png',
-    portrait: 'assets/portrait.png',
-    landscape: 'assets/landscape.png',
-    avatar: 'assets/avatar.png',
+    logo: 'assets/brand/oreach-logo.png',
+    portrait: 'assets/devices/portrait.png',
+    landscape: 'assets/devices/landscape.png',
+    avatar: 'assets/avatars/avatar.png',
   };
 
   // 三类来源共用双层服务器图标，用底色区分。

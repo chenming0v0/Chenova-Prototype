@@ -94,11 +94,11 @@ function previewSession(env, device='phone', scenario='current') {
 test('all entry resources exist and the copied logo path and file size match', () => {
   const env=boot();
   for(const match of INDEX.matchAll(/(?:src|href)="([^"]+)"/g)) assert.ok(fs.existsSync(path.join(ROOT,match[1])),match[1]);
-  assert.equal(env.MF.IMG.logo,'assets/oreach-logo.png');
+  assert.equal(env.MF.IMG.logo,'assets/brand/oreach-logo.png');
   const png=fs.readFileSync(path.join(ROOT,env.MF.IMG.logo));
   assert.equal(png.length,12659);
   assert.equal(png.toString('ascii',1,4),'PNG');
-  assert.match(env.MF.desk.titlebar(),/<img[^>]+src="assets\/oreach-logo\.png"/);
+  assert.match(env.MF.desk.titlebar(),/<img[^>]+src="assets\/brand\/oreach-logo\.png"/);
   assert.doesNotMatch(env.nodes.get('review').innerHTML,/当前软件原型|已同步实际|同步范围|构建版本/);
 });
 
