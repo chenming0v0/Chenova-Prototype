@@ -124,6 +124,44 @@
   stroke-dasharray: 26;
   animation: draw .36s var(--ease-out) backwards;
 }
+.priv-title-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.priv-badge {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 7px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--good);
+  background: color-mix(in srgb, var(--good) 14%, transparent);
+}
+.priv-apply-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 16px 15px 18px;
+}
+.priv-apply-panel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 18px;
+  right: 0;
+  height: 1px;
+  background: var(--divider);
+}
+.priv-apply-hint {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--on-surface-2);
+}
 
 /* 说明卡片与普通 .card 同底色同圆角，不做额外彩色底块 */
 .priv-help-card { padding: 14px 18px 8px; }

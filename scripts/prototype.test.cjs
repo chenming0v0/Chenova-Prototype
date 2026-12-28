@@ -336,6 +336,11 @@ test('protection and privilege actions stay inside preview state', () => {
   e.action('host-disconnect-result',{key:'success'}); assert.equal(e.S.hostProtected,false);
   e.action('privileges'); e.action('privilege-action'); e.action('privilege-grant-result',{key:'granted'}); assert.equal(e.MF.top().type,'privileges');
   assert.equal(e.S.systemSync.privilege.ready.accessibility,true);
+  e.action('privilege-select',{key:'shizuku'});
+  assert.equal(e.S.systemSync.privilege.draft,'shizuku');
+  assert.equal(e.S.systemSync.privilege.selected,'accessibility');
+  e.action('privilege-apply');
+  assert.equal(e.S.systemSync.privilege.selected,'shizuku');
 });
 
 test('stream preferences and defaults remain available', () => {

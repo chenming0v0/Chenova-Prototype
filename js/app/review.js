@@ -18,7 +18,8 @@ window.MF = window.MF || {};
     const ctl = S.session ? 'local' : Object.values(S.ctlBy).some((l) => l.length) ? 'other' : 'none';
     const privOpen = !S.hostProtected && S.modals.some((item) => item.type === 'privileges');
     const priv = S.systemSync?.privilege;
-    const privStatus = priv ? (priv.busy ? 'busy' : priv.ready[priv.selected] ? 'ready' : priv.message ? 'denied' : 'waiting') : 'waiting';
+    const privTarget = priv ? (priv.draft || priv.selected) : 'accessibility';
+    const privStatus = priv ? (priv.busy ? 'busy' : priv.ready[privTarget] ? 'ready' : priv.message ? 'denied' : 'waiting') : 'waiting';
     const privBg = priv && priv.backgroundEnabled ? (priv.backgroundBusy ? 'busy' : priv.backgroundRunning ? 'running' : 'stopped') : '';
     $('#review').innerHTML = `
       <img class="rv-brand" src="${MF.IMG.logo}" alt="辰夕易达 Logo">

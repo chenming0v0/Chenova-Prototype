@@ -17,7 +17,7 @@ MF.modals = MF.modals || {};
     deviceNames: {},
     revokedSources: {},
     privilege: {
-      selected: 'accessibility', showMissing: false, ready: {}, busy: false, message: '',
+      selected: 'accessibility', draft: 'accessibility', showMissing: false, ready: {}, busy: false, message: '',
       backgroundEnabled: false, backgroundRunning: false, backgroundBusy: false,
       recoveryEnabled: false, recoveryPermission: false,
     },
@@ -34,7 +34,9 @@ MF.modals = MF.modals || {};
     { id: 'shizuku', title: 'Shizuku', icon: 'bolt', detected: true, detail: '使用 Shizuku 直接控制输入与特权截屏，并可用于授予无障碍自动恢复权限。', action: '请求 Shizuku 授权' },
     { id: 'accessibility', title: '普通无障碍', icon: 'me', detected: true, detail: '仅使用系统无障碍控制输入；连接时仍需系统录屏授权。', action: '打开无障碍设置' },
   ];
-  const selectedPrivilege = () => PRIVILEGES.find((p) => p.id === sys().privilege.selected) || PRIVILEGES[PRIVILEGES.length - 1];
+  const privilegeById = (id) => PRIVILEGES.find((p) => p.id === id) || PRIVILEGES[PRIVILEGES.length - 1];
+  const selectedPrivilege = () => privilegeById(sys().privilege.selected);
+  const draftPrivilege = () => privilegeById(sys().privilege.draft || sys().privilege.selected);
 
   MF.resetSystemScenes = () => { S.systemSync = fresh(); S.hostProtected = false; };
   MF.systemSettingsHtml = (section, desktop = false) => {
@@ -66,10 +68,13 @@ MF.modals = MF.modals || {};
 
   MF.privilegeHtml = (m = null, still = false) => {
     const p = sys().privilege;
-    const selected = selectedPrivilege();
-    const ready = !!p.ready[selected.id];
+    const applied = selectedPrivilege();
+    const draft = draftPrivilege();
+    const appliedReady = !!p.ready[applied.id];
+    const draftReady = !!p.ready[draft.id];
+    const hasPendingChange = draft.id !== applied.id;
     const phone = S.device === 'phone';
-    const privilegedCapture = isPrivilegedMode(selected.id) && ready;
+    const privilegedCapture = isPrivilegedMode(applied.id) && appliedReady;
     const grantRecoveryEnabled = canGrantRecovery();
     const toggleRecoveryEnabled = canToggleRecovery();
     const bgToggleDisabled = p.backgroundBusy && !p.backgroundEnabled;
@@ -85,9 +90,10 @@ MF.modals = MF.modals || {};
       : p.recoveryEnabled
         ? '已开启'
         : '未开启';
-    const modes = PRIVILEGES.filter((item) => item.detected || item.id === p.selected || p.showMissing);
+    const modes = PRIVILEGES.filter((item) => item.detected || item.id === applied.id || item.id === draft.id || p.showMissing);
     const modeRows = modes.map((item) => {
-      const isSelected = item.id === p.selected;
+      const isSelected = item.id === draft.id;
+      const isApplied = item.id === applied.id;
       const isReady = !!p.ready[item.id];
       const statusText = isSelected && p.busy
         ? '正在处理授权…'
@@ -101,18 +107,26 @@ MF.modals = MF.modals || {};
       const subCls = isSelected && p.message ? ' is-error' : !isSelected && isReady ? ' is-ready' : '';
       return `<button class="row priv-opt${isSelected ? ' sel' : ''}${!item.detected && !isReady ? ' is-dim' : ''}" data-act="privilege-select" data-key="${item.id}" role="radio" aria-checked="${isSelected}" ${p.busy ? 'disabled' : ''}>
         <span class="row-ic">${ic(item.icon, 22, 1.7)}</span>
-        <span class="row-main"><span class="row-title">${item.title}</span><span class="row-sub${subCls}">${statusText}</span></span>
+        <span class="row-main"><span class="row-title priv-title-line"><span>${item.title}</span>${isApplied ? '<span class="priv-badge">当前应用</span>' : ''}</span><span class="row-sub${subCls}">${statusText}</span></span>
         <span class="priv-ck" aria-hidden="true">${ic('check', 20, 2.2)}</span>
       </button>`;
     }).join('');
-    const actionTitle = p.busy ? '正在处理授权…' : ready ? `${selected.title} 授权管理` : selected.action;
+    const actionTitle = p.busy ? '正在处理授权…' : draftReady ? `${draft.title} 授权管理` : draft.action;
     const actionState = p.busy
       ? '<span class="priv-state is-busy">处理中</span>'
-      : ready
+      : draftReady
         ? '<span class="priv-state is-ready">已授权</span>'
         : p.message
           ? '<span class="priv-state is-error">未取得</span>'
           : '<span class="priv-state">未授权</span>';
+    const applyLabel = hasPendingChange ? `应用「${draft.title}」` : `已应用 · ${applied.title}`;
+    const applyHint = hasPendingChange
+      ? (draftReady
+        ? `点击应用后，新连接将切换为 ${draft.title} 控制输入`
+        : `${draft.title}尚未授权，应用后可随时前往授权；未授权前仅观看`)
+      : (appliedReady
+        ? `当前使用 ${applied.title} 控制输入`
+        : `当前已应用 ${applied.title}，完成授权后可控制输入`);
     return `<section class="privilege-screen${phone ? ' is-phone' : ''}${still ? ' still' : ''}" aria-label="可用特权">
       ${phone ? `<div class="statusbar"><span class="num">${MF.clock()}</span><span class="sb-icons">${MF.statusIcons()}</span></div>` : ''}
       <header class="dd-head priv-head">
@@ -132,9 +146,13 @@ MF.modals = MF.modals || {};
 
           <div class="card">
             <button class="row plain" data-act="privilege-action" ${p.busy ? 'disabled' : ''}>
-              <span class="row-main"><span class="row-title${!ready && !p.busy ? ' is-link' : ''}">${actionTitle}</span></span>
+              <span class="row-main"><span class="row-title${!draftReady && !p.busy ? ' is-link' : ''}">${actionTitle}</span><span class="row-sub">${esc(draft.detail)}</span></span>
               <span class="row-end">${actionState}<span class="chev">${ic('chev-r', 18)}</span></span>
             </button>
+            <div class="priv-apply-panel">
+              <button class="btn btn-primary" data-act="privilege-apply" ${!hasPendingChange || p.busy ? 'disabled' : ''}>${applyLabel}</button>
+              <div class="priv-apply-hint">${esc(applyHint)}</div>
+            </div>
           </div>
 
           <div class="card">
@@ -183,7 +201,7 @@ MF.modals = MF.modals || {};
   };
 
   MF.modals['system-permission'] = (m) => {
-    const selected = selectedPrivilege();
+    const selected = draftPrivilege();
     const content = {
       privilege: [selected.action, `${selected.detail} 真实客户端会打开相应授权入口；此原型不会打开系统设置。`],
       recovery: ['授权自动恢复', '真实客户端仅通过已授权的 Root 或 Shizuku 执行 pm grant android.permission.WRITE_SECURE_SETTINGS；普通无障碍无法授予此权限。此原型不会修改系统设置。'],
@@ -247,7 +265,7 @@ MF.modals = MF.modals || {};
     MF.closeAll(); redraw(); MF.toast('该来源的设备注册已撤销（仅原型）');
   };
 
-  A.privileges = () => MF.open({ type: 'privileges' });
+  A.privileges = () => { sys().privilege.draft = sys().privilege.selected; MF.open({ type: 'privileges' }); };
   A['system-protection-toggle'] = () => { sys().protectionEnabled = !sys().protectionEnabled; redraw(); };
   A['host-protection-preview'] = () => { S.modals = []; S.hostProtected = true; sys().protectionPhase = 'active'; sys().protectionError = ''; renderShell(); };
   A['host-disconnect'] = () => { sys().protectionPhase = 'stopping'; sys().protectionError = ''; renderShell(); };
@@ -273,7 +291,17 @@ MF.modals = MF.modals || {};
     setTimeout(() => URL.revokeObjectURL(url), 1000);
     d.message = '已导出原型诊断文本示例（不是实际日志）'; redraw();
   };
-  A['privilege-select'] = (el) => { if (sys().privilege.busy) return; sys().privilege.selected = el.dataset.key; sys().privilege.message = ''; MF.renderOverlay(); MF.renderReview(); };
+  A['privilege-select'] = (el) => { if (sys().privilege.busy) return; sys().privilege.draft = el.dataset.key; sys().privilege.message = ''; MF.renderOverlay(); MF.renderReview(); };
+  A['privilege-apply'] = () => {
+    const p = sys().privilege;
+    if (p.busy) return;
+    const next = draftPrivilege();
+    if (next.id === p.selected) return;
+    p.selected = next.id;
+    MF.renderOverlay();
+    MF.renderReview();
+    MF.toast(p.ready[next.id] ? `已应用 ${next.title}` : `已应用 ${next.title}，完成授权后生效`);
+  };
   A['privilege-show-missing'] = () => { sys().privilege.showMissing = !sys().privilege.showMissing; MF.renderOverlay(); };
   A['privilege-action'] = () => MF.open({ type: 'system-permission', kind: 'privilege' });
   A['privilege-recovery-grant'] = () => { if (!canGrantRecovery()) return; MF.open({ type: 'system-permission', kind: 'recovery' }); };
@@ -282,7 +310,7 @@ MF.modals = MF.modals || {};
   A['privilege-grant-result'] = (el) => {
     const m = MF.top(); const granted = el.dataset.key === 'granted'; const p = sys().privilege;
     if (m.kind === 'recovery') p.recoveryPermission = granted;
-    else p.ready[p.selected] = granted;
+    else p.ready[draftPrivilege().id] = granted;
     p.message = granted ? '' : '授权未完成，可再次请求';
     MF.close();
     MF.renderReview();
@@ -290,7 +318,7 @@ MF.modals = MF.modals || {};
   A['privilege-recovery-toggle'] = () => { const p = sys().privilege; if (!p.recoveryEnabled && (!p.recoveryPermission || p.busy)) return; p.recoveryEnabled = !p.recoveryEnabled; MF.renderOverlay(); };
   A['privilege-background-toggle'] = () => { const p = sys().privilege; if (p.backgroundBusy && !p.backgroundEnabled) return; p.backgroundEnabled = !p.backgroundEnabled; p.backgroundRunning = p.backgroundEnabled; p.backgroundBusy = false; MF.renderOverlay(); MF.renderReview(); };
   A['privilege-background-restore'] = () => { const p = sys().privilege; if (p.backgroundBusy) return; p.backgroundRunning = true; p.backgroundBusy = false; MF.renderOverlay(); MF.renderReview(); };
-  A['privilege-status-scene'] = (el) => { const p = sys().privilege; p.busy = el.dataset.key === 'busy'; p.ready[p.selected] = el.dataset.key === 'ready'; p.message = el.dataset.key === 'denied' ? '授权未完成，可再次请求' : ''; MF.renderOverlay(); MF.renderReview(); };
+  A['privilege-status-scene'] = (el) => { const p = sys().privilege; const target = draftPrivilege().id; p.busy = el.dataset.key === 'busy'; p.ready[target] = el.dataset.key === 'ready'; p.message = el.dataset.key === 'denied' ? '授权未完成，可再次请求' : ''; MF.renderOverlay(); MF.renderReview(); };
   A['privilege-background-scene'] = (el) => { const p = sys().privilege; p.backgroundEnabled = true; p.backgroundRunning = el.dataset.key === 'running'; p.backgroundBusy = el.dataset.key === 'busy'; MF.renderOverlay(); MF.renderReview(); };
   A['privilege-recovery-perm-scene'] = (el) => { const p = sys().privilege; p.recoveryPermission = el.dataset.key === 'granted'; MF.renderOverlay(); MF.renderReview(); };
   A['system-scene'] = (el) => {
